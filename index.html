@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sthensvej & Selsmosevej — Nabofællesskab</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --forest: #2d5a3d;
+            --forest-light: #3d7a52;
+            --sun: #f4a261;
+            --sun-warm: #e76f51;
+            --sky: #e8f4f8;
+            --cream: #faf9f6;
+            --charcoal: #2a2a2a;
+            --lavender: #e6e6fa;
+            --moss: #606c38;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--charcoal);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(45, 90, 61, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(244, 162, 97, 0.04) 0%, transparent 50%),
+                radial-gradient(circle at 50% 10%, rgba(96, 108, 56, 0.03) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+            border-bottom: 1px solid rgba(45, 90, 61, 0.1);
+        }
+
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--forest);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            font-size: 1.8rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--charcoal);
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--forest);
+        }
+
+        .btn-primary {
+            background: var(--forest);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 15px rgba(45, 90, 61, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: var(--forest-light);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(45, 90, 61, 0.4);
+        }
+
+        .hero-section {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        .pinned-event {
+            background: linear-gradient(135deg, var(--forest) 0%, var(--moss) 100%);
+            border-radius: 24px;
+            padding: 3rem;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(45, 90, 61, 0.3);
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .pinned-event::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(244, 162, 97, 0.3) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .pinned-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .pinned-content {
+            position: relative;
+            z-index: 1;
+            max-width: 700px;
+        }
+
+        .pinned-event h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+
+        .pinned-event .subtitle {
+            font-size: 1.25rem;
+            opacity: 0.95;
+            margin-bottom: 2rem;
+            font-weight: 400;
+        }
+
+        .event-meta {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .meta-icon {
+            font-size: 1.2rem;
+        }
+
+        .municipality-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: white;
+            color: var(--forest);
+            padding: 0.75rem 1.5rem;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .btn-glow {
+            background: var(--sun);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(244, 162, 97, 0.5);
+            margin-top: 1.5rem;
+        }
+
+        .btn-glow:hover {
+            background: var(--sun-warm);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(244, 162, 97, 0.6);
+        }
+
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--forest);
+        }
+
+        .section-subtitle {
+            color: #666;
+            font-size: 1.1rem;
+            margin-top: 0.25rem;
+        }
+
+        .filters {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .filter-btn {
+            background: white;
+            border: 2px solid rgba(45, 90, 61, 0.1);
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: var(--charcoal);
+            font-size: 0.9rem;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--forest);
+            color: white;
+            border-color: var(--forest);
+        }
+
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .event-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(0,0,0,0.05);
+            cursor: pointer;
+        }
+
+        .event-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .event-image {
+            height: 180px;
+            background: linear-gradient(135deg, var(--sky) 0%, var(--lavender) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .event-image::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 50%;
+            background: linear-gradient(to top, rgba(0,0,0,0.1), transparent);
+        }
+
+        .event-body {
+            padding: 1.5rem;
+        }
+
+        .event-tag {
+            display: inline-block;
+            background: rgba(45, 90, 61, 0.1);
+            color: var(--forest);
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .event-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: var(--charcoal);
+        }
+
+        .event-card p {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .event-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .event-date {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--sun-warm);
+            font-weight: 700;
+        }
+
+        .event-author {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            color: #888;
+        }
+
+        .avatar {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--sun), var(--sun-warm));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 0.8rem;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 2rem;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal {
+            background: white;
+            border-radius: 24px;
+            padding: 2.5rem;
+            max-width: 550px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideUp 0.4s ease;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .modal-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            color: var(--forest);
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #999;
+            transition: color 0.3s;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-btn:hover {
+            background: rgba(0,0,0,0.05);
+            color: var(--charcoal);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--charcoal);
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 2px solid rgba(0,0,0,0.08);
+            border-radius: 12px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background: var(--cream);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--forest);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(45, 90, 61, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: var(--forest);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 12px;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 0.5rem;
+        }
+
+        .submit-btn:hover {
+            background: var(--forest-light);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(45, 90, 61, 0.3);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            grid-column: 1 / -1;
+            color: #999;
+        }
+
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        footer {
+            background: var(--forest);
+            color: rgba(255,255,255,0.8);
+            text-align: center;
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+        }
+
+        footer p {
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 0.9rem;
+        }
+
+        footer .heart {
+            color: var(--sun);
+        }
+
+        @media (max-width: 768px) {
+            .pinned-event h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 1.75rem;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-links {
+                gap: 1rem;
+            }
+            
+            .events-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        @keyframes confetti-fall {
+            0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-content">
+            <a href="#" class="logo">
+                <span class="logo-icon">🏘️</span>
+                <span>Sthensvej & Selsmosevej</span>
+            </a>
+            <div class="nav-links">
+                <a href="#events">Begivenheder</a>
+                <a href="#about">Om området</a>
+                <button class="btn-primary" onclick="openModal()">+ Opret begivenhed</button>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-section">
+        <div class="pinned-event">
+            <div class="pinned-badge">
+                <span>📌</span>
+                <span>Særligt arrangement — Støttet af kommunen</span>
+            </div>
+            <div class="pinned-content">
+                <h1>Sommerfest i Selsmosen 🌳☀️</h1>
+                <p class="subtitle">Kom og fejr sommeren med naboerne ved den smukke sø! Musik, madboder, aktiviteter for børn og hyggeligt samvær i det grønne.</p>
+                
+                <div class="event-meta">
+                    <div class="meta-item">
+                        <span class="meta-icon">📅</span>
+                        <span>Lørdag den 20. juni 2026</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-icon">🕐</span>
+                        <span>14:00 – 20:00</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-icon">📍</span>
+                        <span>Selsmosen, ved søen (Selsmosevej)</span>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap; align-items: center;">
+                    <div class="municipality-badge">
+                        <span>🏛️</span>
+                        <span>Støttet af Høje-Taastrup Kommune</span>
+                    </div>
+                    <button class="btn-glow" onclick="alert('Du har tilmeldt dig sommerfesten! Vi glæder os til at se dig. 🎉')">
+                        Jeg deltager!
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="main-content" id="events">
+        <div class="section-header">
+            <div>
+                <h2 class="section-title">Det sker i nabolaget</h2>
+                <p class="section-subtitle">Opdag kommende begivenheder på Sthensvej, Selsmosevej og omegn</p>
+            </div>
+        </div>
+
+        <div class="filters">
+            <button class="filter-btn active" onclick="filterEvents('alle', this)">Alle</button>
+            <button class="filter-btn" onclick="filterEvents('fællesskab', this)">Fællesskab</button>
+            <button class="filter-btn" onclick="filterEvents('børn', this)">Børn & Familie</button>
+            <button class="filter-btn" onclick="filterEvents('kultur', this)">Kultur</button>
+            <button class="filter-btn" onclick="filterEvents('sport', this)">Sport & Motion</button>
+            <button class="filter-btn" onclick="filterEvents('grønt', this)">Grønt initiativ</button>
+        </div>
+
+        <div class="events-grid" id="eventsGrid">
+            <!-- Events populated by JS -->
+        </div>
+    </main>
+
+    <footer id="about">
+        <p>
+            Sthensvej & Selsmosevej Nabofællesskab • Høje-Taastrup<br>
+            <span style="font-size: 0.8rem; opacity: 0.7;">Lavet med <span class="heart">💚</span> af og for naboerne</span>
+        </p>
+    </footer>
+
+    <div class="modal-overlay" id="modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Opret ny begivenhed</h3>
+                <button class="close-btn" onclick="closeModal()">✕</button>
+            </div>
+            <form id="eventForm" onsubmit="handleSubmit(event)">
+                <div class="form-group">
+                    <label for="title">Titel på begivenheden</label>
+                    <input type="text" id="title" required placeholder="f.eks. Gadefest på Sthensvej">
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="date">Dato</label>
+                        <input type="date" id="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="time">Tidspunkt</label>
+                        <input type="time" id="time" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="location">Sted</label>
+                    <input type="text" id="location" required placeholder="f.eks. Sthensvej 15, gården">
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Kategori</label>
+                    <select id="category" required>
+                        <option value="fællesskab">Fællesskab</option>
+                        <option value="børn">Børn & Familie</option>
+                        <option value="kultur">Kultur</option>
+                        <option value="sport">Sport & Motion</option>
+                        <option value="grønt">Grønt initiativ</option>
+                        <option value="andet">Andet</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Beskrivelse</label>
+                    <textarea id="description" required placeholder="Fortæl om begivenheden... Hvad kan deltagerne forvente?"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="author">Dit navn</label>
+                    <input type="text" id="author" required placeholder="f.eks. Mette fra Sthensvej 8">
+                </div>
+
+                <button type="submit" class="submit-btn">Opret begivenhed 🎉</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let events = [
+            {
+                id: 1,
+                title: "Loppemarked i garagen",
+                date: "2026-05-10",
+                time: "10:00",
+                location: "Sthensvej 12",
+                category: "fællesskab",
+                description: "Rydning i kælderen og garagen — kom og gør et kup! Der er både børnetøj, køkkengrej og gamle vinylplader.",
+                author: "Lars N.",
+                emoji: "🏺"
+            },
+            {
+                id: 2,
+                title: "Fælles grillaften",
+                date: "2026-05-17",
+                time: "17:30",
+                location: "Fællesgården, Selsmosevej",
+                category: "fællesskab",
+                description: "Vi tænder op i grillen ved fælleshuset. Medbring selv kød og drikkevarer — vi sørger for brød, bestik og hyggen!",
+                author: "Gitte & Peter",
+                emoji: "🍖"
+            },
+            {
+                id: 3,
+                title: "Børnebyttefest",
+                date: "2026-05-24",
+                time: "13:00",
+                location: "Legepladsen ved Selsmosen",
+                category: "børn",
+                description: "Byt tøj, legetøj og udstyr til børn i alle aldre. Gratis deltagelse — tag hvad du har brug for, og giv hvad du ikke længere bruger.",
+                author: "Mai-Britt",
+                emoji: "👶"
+            },
+            {
+                id: 4,
+                title: "Morgenyoga i parken",
+                date: "2026-05-03",
+                time: "07:30",
+                location: "Selsmosen (nordlige ende)",
+                category: "sport",
+                description: "Start dagen med ro og bevægelse udendørs. Alle niveauer velkomne. Medbring din egen måtte.",
+                author: "Sofie",
+                emoji: "🧘‍♀️"
+            },
+            {
+                id: 5,
+                title: "Plantefællesskab — frøbytning",
+                date: "2026-05-18",
+                time: "11:00",
+                location: "Sthensvej 7, baggården",
+                category: "grønt",
+                description: "Byt frø, stiklinger og planter. Vi deler også tips til køkkenhave og altankasser. Grønne fingre eller ej — alle er velkomne!",
+                author: "Anders H.",
+                emoji: "🌱"
+            },
+            {
+                id: 6,
+                title: "Gadefest med levende musik",
+                date: "2026-06-07",
+                time: "16:00",
+                location: "Sthensvej (afspærret strækning)",
+                category: "kultur",
+                description: "Lokal jazztrio spiller op, naboerne bidrager med hjemmebagt kage, og vi nyder aftenen sammen. Husk stole og tæpper!",
+                author: "Nabogruppen",
+                emoji: "🎷"
+            }
+        ];
+
+        const categoryEmojis = {
+            'fællesskab': '🏘️',
+            'børn': '🧸',
+            'kultur': '🎭',
+            'sport': '⚽',
+            'grønt': '🌿',
+            'andet': '📌'
+        };
+
+        const categoryLabels = {
+            'fællesskab': 'Fællesskab',
+            'børn': 'Børn & Familie',
+            'kultur': 'Kultur',
+            'sport': 'Sport & Motion',
+            'grønt': 'Grønt initiativ',
+            'andet': 'Andet'
+        };
+
+        function sanitize(str) {
+            return str
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/`/g, '\\`')
+                .replace(/\\/g, '\\\\');
+        }
+
+        function formatDate(dateStr) {
+            const date = new Date(dateStr + 'T00:00:00');
+            const options = { weekday: 'short', day: 'numeric', month: 'long' };
+            return date.toLocaleDateString('da-DK', options);
+        }
+
+        function renderEvents(filter = 'alle') {
+            const grid = document.getElementById('eventsGrid');
+            const filteredEvents = filter === 'alle' ? events : events.filter(e => e.category === filter);
+            
+            if (filteredEvents.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">🔍</div>
+                        <h3>Ingen begivenheder endnu</h3>
+                        <p>Der er ingen begivenheder i denne kategori. Vær den første til at oprette en!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filteredEvents.map(event => `
+                <div class="event-card" onclick="showEventDetails(${event.id})">
+                    <div class="event-image">
+                        ${event.emoji}
+                    </div>
+                    <div class="event-body">
+                        <span class="event-tag">${categoryLabels[event.category]}</span>
+                        <h3>${event.title}</h3>
+                        <p>${event.description}</p>
+                        <div class="event-footer">
+                            <div class="event-date">
+                                <span>📅</span>
+                                <span>${formatDate(event.date)} • ${event.time}</span>
+                            </div>
+                            <div class="event-author">
+                                <div class="avatar">${event.author.charAt(0)}</div>
+                                <span>${event.author}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterEvents(category, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            
+            const grid = document.getElementById('eventsGrid');
+            grid.style.opacity = '0';
+            grid.style.transform = 'translateY(10px)';
+            grid.style.transition = 'all 0.3s ease';
+            
+            setTimeout(() => {
+                renderEvents(category);
+                grid.style.opacity = '1';
+                grid.style.transform = 'translateY(0)';
+            }, 200);
+        }
+
+        function openModal() {
+            document.getElementById('modal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function handleSubmit(e) {
+            e.preventDefault();
+            
+            const titleVal = sanitize(document.getElementById('title').value);
+            const descVal = sanitize(document.getElementById('description').value);
+            const authVal = sanitize(document.getElementById('author').value);
+            const locVal = sanitize(document.getElementById('location').value);
+            
+            const newEvent = {
+                id: Date.now(),
+                title: titleVal,
+                date: document.getElementById('date').value,
+                time: document.getElementById('time').value,
+                location: locVal,
+                category: document.getElementById('category').value,
+                description: descVal,
+                author: authVal,
+                emoji: categoryEmojis[document.getElementById('category').value]
+            };
+
+            events.unshift(newEvent);
+            renderEvents();
+            closeModal();
+            e.target.reset();
+            
+            createConfetti();
+            
+            setTimeout(() => {
+                alert('Begivenhed oprettet! 🎉 Dine naboer kan nu se den i kalenderen.');
+            }, 300);
+        }
+
+        function showEventDetails(id) {
+            const event = events.find(e => e.id === id);
+            if (event) {
+                const lines = [
+                    event.title,
+                    '',
+                    '📅 ' + formatDate(event.date) + ' kl. ' + event.time,
+                    '📍 ' + event.location,
+                    '👤 Arrangør: ' + event.author,
+                    '',
+                    event.description
+                ];
+                alert(lines.join('\\n'));
+            }
+        }
+
+        function createConfetti() {
+            const colors = ['#2d5a3d', '#f4a261', '#e76f51', '#606c38', '#e8f4f8'];
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animation = `confetti-fall ${Math.random() * 3 + 2}s linear`;
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => confetti.remove(), 5000);
+            }
+        }
+
+        document.getElementById('modal').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        renderEvents();
+    </script>
+</body>
+</html>
